@@ -9,36 +9,36 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as ProfessoraRouteImport } from './routes/professora'
-import { Route as AdminRouteImport } from './routes/admin'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AdminRouteImport } from './routes/admin'
+import { Route as ProfessoraRouteImport } from './routes/professora'
 import { Route as AdminIndexRouteImport } from './routes/admin.index'
-import { Route as ProfessoraAlertasRouteImport } from './routes/professora_.alertas'
-import { Route as AdminUsuariosRouteImport } from './routes/admin.usuarios'
-import { Route as AdminRelatoriosRouteImport } from './routes/admin.relatorios'
-import { Route as AdminProfessorasRouteImport } from './routes/admin.professoras'
-import { Route as AdminComercialRouteImport } from './routes/admin.comercial'
-import { Route as AdminCalendarioRouteImport } from './routes/admin.calendario'
-import { Route as AdminAlunosRouteImport } from './routes/admin.alunos'
 import { Route as AdminAlertasRouteImport } from './routes/admin.alertas'
-import { Route as ProfessoraAlunoIdRouteImport } from './routes/professora_.aluno.$id'
-import { Route as AdminRelatoriosNiveisRouteImport } from './routes/admin.relatorios_.niveis'
-import { Route as AdminRelatoriosMatriculasRouteImport } from './routes/admin.relatorios_.matriculas'
-import { Route as AdminRelatoriosFaltasRouteImport } from './routes/admin.relatorios_.faltas'
-import { Route as AdminRelatoriosDeclaracaoRouteImport } from './routes/admin.relatorios_.declaracao'
-import { Route as AdminRelatoriosCargaProfessorasRouteImport } from './routes/admin.relatorios_.carga-professoras'
-import { Route as AdminRelatoriosAvulsosRouteImport } from './routes/admin.relatorios_.avulsos'
-import { Route as AdminRelatoriosAniversariantesRouteImport } from './routes/admin.relatorios_.aniversariantes'
-import { Route as AdminRelatoriosAlunoRouteImport } from './routes/admin.relatorios_.aluno'
-import { Route as AdminCalendarioImprimirRouteImport } from './routes/admin.calendario_.imprimir'
-import { Route as AdminAlunosInativosRouteImport } from './routes/admin.alunos_.inativos'
-import { Route as AdminAlunosIdRouteImport } from './routes/admin.alunos_.$id'
+import { Route as AdminAlunosRouteImport } from './routes/admin.alunos'
+import { Route as AdminCalendarioRouteImport } from './routes/admin.calendario'
+import { Route as AdminComercialRouteImport } from './routes/admin.comercial'
+import { Route as AdminProfessorasRouteImport } from './routes/admin.professoras'
+import { Route as AdminRelatoriosRouteImport } from './routes/admin.relatorios'
+import { Route as AdminUsuariosRouteImport } from './routes/admin.usuarios'
+import { Route as ProfessoraAlertasRouteImport } from './routes/professora_.alertas'
 import { Route as AdminAlertasSlugRouteImport } from './routes/admin.alertas_.$slug'
+import { Route as AdminAlunosIdRouteImport } from './routes/admin.alunos_.$id'
+import { Route as AdminAlunosInativosRouteImport } from './routes/admin.alunos_.inativos'
+import { Route as AdminCalendarioImprimirRouteImport } from './routes/admin.calendario_.imprimir'
+import { Route as AdminRelatoriosAlunoRouteImport } from './routes/admin.relatorios_.aluno'
+import { Route as AdminRelatoriosAniversariantesRouteImport } from './routes/admin.relatorios_.aniversariantes'
+import { Route as AdminRelatoriosAvulsosRouteImport } from './routes/admin.relatorios_.avulsos'
+import { Route as AdminRelatoriosCargaProfessorasRouteImport } from './routes/admin.relatorios_.carga-professoras'
+import { Route as AdminRelatoriosDeclaracaoRouteImport } from './routes/admin.relatorios_.declaracao'
+import { Route as AdminRelatoriosFaltasRouteImport } from './routes/admin.relatorios_.faltas'
+import { Route as AdminRelatoriosMatriculasRouteImport } from './routes/admin.relatorios_.matriculas'
+import { Route as AdminRelatoriosNiveisRouteImport } from './routes/admin.relatorios_.niveis'
+import { Route as ProfessoraAlunoIdRouteImport } from './routes/professora_.aluno.$id'
 import { Route as AdminAlunosIdHistoricoRouteImport } from './routes/admin.alunos_.$id_.historico'
 
-const ProfessoraRoute = ProfessoraRouteImport.update({
-  id: '/professora',
-  path: '/professora',
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AdminRoute = AdminRouteImport.update({
@@ -46,9 +46,9 @@ const AdminRoute = AdminRouteImport.update({
   path: '/admin',
   getParentRoute: () => rootRouteImport,
 } as any)
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
+const ProfessoraRoute = ProfessoraRouteImport.update({
+  id: '/professora',
+  path: '/professora',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AdminIndexRoute = AdminIndexRouteImport.update({
@@ -56,34 +56,9 @@ const AdminIndexRoute = AdminIndexRouteImport.update({
   path: '/',
   getParentRoute: () => AdminRoute,
 } as any)
-const ProfessoraAlertasRoute = ProfessoraAlertasRouteImport.update({
-  id: '/professora_/alertas',
-  path: '/professora/alertas',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AdminUsuariosRoute = AdminUsuariosRouteImport.update({
-  id: '/usuarios',
-  path: '/usuarios',
-  getParentRoute: () => AdminRoute,
-} as any)
-const AdminRelatoriosRoute = AdminRelatoriosRouteImport.update({
-  id: '/relatorios',
-  path: '/relatorios',
-  getParentRoute: () => AdminRoute,
-} as any)
-const AdminProfessorasRoute = AdminProfessorasRouteImport.update({
-  id: '/professoras',
-  path: '/professoras',
-  getParentRoute: () => AdminRoute,
-} as any)
-const AdminComercialRoute = AdminComercialRouteImport.update({
-  id: '/comercial',
-  path: '/comercial',
-  getParentRoute: () => AdminRoute,
-} as any)
-const AdminCalendarioRoute = AdminCalendarioRouteImport.update({
-  id: '/calendario',
-  path: '/calendario',
+const AdminAlertasRoute = AdminAlertasRouteImport.update({
+  id: '/alertas',
+  path: '/alertas',
   getParentRoute: () => AdminRoute,
 } as any)
 const AdminAlunosRoute = AdminAlunosRouteImport.update({
@@ -91,47 +66,59 @@ const AdminAlunosRoute = AdminAlunosRouteImport.update({
   path: '/alunos',
   getParentRoute: () => AdminRoute,
 } as any)
-const AdminAlertasRoute = AdminAlertasRouteImport.update({
-  id: '/alertas',
-  path: '/alertas',
+const AdminCalendarioRoute = AdminCalendarioRouteImport.update({
+  id: '/calendario',
+  path: '/calendario',
   getParentRoute: () => AdminRoute,
 } as any)
-const ProfessoraAlunoIdRoute = ProfessoraAlunoIdRouteImport.update({
-  id: '/professora_/aluno/$id',
-  path: '/professora/aluno/$id',
+const AdminComercialRoute = AdminComercialRouteImport.update({
+  id: '/comercial',
+  path: '/comercial',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminProfessorasRoute = AdminProfessorasRouteImport.update({
+  id: '/professoras',
+  path: '/professoras',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminRelatoriosRoute = AdminRelatoriosRouteImport.update({
+  id: '/relatorios',
+  path: '/relatorios',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminUsuariosRoute = AdminUsuariosRouteImport.update({
+  id: '/usuarios',
+  path: '/usuarios',
+  getParentRoute: () => AdminRoute,
+} as any)
+const ProfessoraAlertasRoute = ProfessoraAlertasRouteImport.update({
+  id: '/professora_/alertas',
+  path: '/professora/alertas',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AdminRelatoriosNiveisRoute = AdminRelatoriosNiveisRouteImport.update({
-  id: '/relatorios_/niveis',
-  path: '/relatorios/niveis',
+const AdminAlertasSlugRoute = AdminAlertasSlugRouteImport.update({
+  id: '/alertas_/$slug',
+  path: '/alertas/$slug',
   getParentRoute: () => AdminRoute,
 } as any)
-const AdminRelatoriosMatriculasRoute =
-  AdminRelatoriosMatriculasRouteImport.update({
-    id: '/relatorios_/matriculas',
-    path: '/relatorios/matriculas',
-    getParentRoute: () => AdminRoute,
-  } as any)
-const AdminRelatoriosFaltasRoute = AdminRelatoriosFaltasRouteImport.update({
-  id: '/relatorios_/faltas',
-  path: '/relatorios/faltas',
+const AdminAlunosIdRoute = AdminAlunosIdRouteImport.update({
+  id: '/alunos_/$id',
+  path: '/alunos/$id',
   getParentRoute: () => AdminRoute,
 } as any)
-const AdminRelatoriosDeclaracaoRoute =
-  AdminRelatoriosDeclaracaoRouteImport.update({
-    id: '/relatorios_/declaracao',
-    path: '/relatorios/declaracao',
-    getParentRoute: () => AdminRoute,
-  } as any)
-const AdminRelatoriosCargaProfessorasRoute =
-  AdminRelatoriosCargaProfessorasRouteImport.update({
-    id: '/relatorios_/carga-professoras',
-    path: '/relatorios/carga-professoras',
-    getParentRoute: () => AdminRoute,
-  } as any)
-const AdminRelatoriosAvulsosRoute = AdminRelatoriosAvulsosRouteImport.update({
-  id: '/relatorios_/avulsos',
-  path: '/relatorios/avulsos',
+const AdminAlunosInativosRoute = AdminAlunosInativosRouteImport.update({
+  id: '/alunos_/inativos',
+  path: '/alunos/inativos',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminCalendarioImprimirRoute = AdminCalendarioImprimirRouteImport.update({
+  id: '/calendario_/imprimir',
+  path: '/calendario/imprimir',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminRelatoriosAlunoRoute = AdminRelatoriosAlunoRouteImport.update({
+  id: '/relatorios_/aluno',
+  path: '/relatorios/aluno',
   getParentRoute: () => AdminRoute,
 } as any)
 const AdminRelatoriosAniversariantesRoute =
@@ -140,30 +127,43 @@ const AdminRelatoriosAniversariantesRoute =
     path: '/relatorios/aniversariantes',
     getParentRoute: () => AdminRoute,
   } as any)
-const AdminRelatoriosAlunoRoute = AdminRelatoriosAlunoRouteImport.update({
-  id: '/relatorios_/aluno',
-  path: '/relatorios/aluno',
+const AdminRelatoriosAvulsosRoute = AdminRelatoriosAvulsosRouteImport.update({
+  id: '/relatorios_/avulsos',
+  path: '/relatorios/avulsos',
   getParentRoute: () => AdminRoute,
 } as any)
-const AdminCalendarioImprimirRoute = AdminCalendarioImprimirRouteImport.update({
-  id: '/calendario_/imprimir',
-  path: '/calendario/imprimir',
+const AdminRelatoriosCargaProfessorasRoute =
+  AdminRelatoriosCargaProfessorasRouteImport.update({
+    id: '/relatorios_/carga-professoras',
+    path: '/relatorios/carga-professoras',
+    getParentRoute: () => AdminRoute,
+  } as any)
+const AdminRelatoriosDeclaracaoRoute =
+  AdminRelatoriosDeclaracaoRouteImport.update({
+    id: '/relatorios_/declaracao',
+    path: '/relatorios/declaracao',
+    getParentRoute: () => AdminRoute,
+  } as any)
+const AdminRelatoriosFaltasRoute = AdminRelatoriosFaltasRouteImport.update({
+  id: '/relatorios_/faltas',
+  path: '/relatorios/faltas',
   getParentRoute: () => AdminRoute,
 } as any)
-const AdminAlunosInativosRoute = AdminAlunosInativosRouteImport.update({
-  id: '/alunos_/inativos',
-  path: '/alunos/inativos',
+const AdminRelatoriosMatriculasRoute =
+  AdminRelatoriosMatriculasRouteImport.update({
+    id: '/relatorios_/matriculas',
+    path: '/relatorios/matriculas',
+    getParentRoute: () => AdminRoute,
+  } as any)
+const AdminRelatoriosNiveisRoute = AdminRelatoriosNiveisRouteImport.update({
+  id: '/relatorios_/niveis',
+  path: '/relatorios/niveis',
   getParentRoute: () => AdminRoute,
 } as any)
-const AdminAlunosIdRoute = AdminAlunosIdRouteImport.update({
-  id: '/alunos_/$id',
-  path: '/alunos/$id',
-  getParentRoute: () => AdminRoute,
-} as any)
-const AdminAlertasSlugRoute = AdminAlertasSlugRouteImport.update({
-  id: '/alertas_/$slug',
-  path: '/alertas/$slug',
-  getParentRoute: () => AdminRoute,
+const ProfessoraAlunoIdRoute = ProfessoraAlunoIdRouteImport.update({
+  id: '/professora_/aluno/$id',
+  path: '/professora/aluno/$id',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const AdminAlunosIdHistoricoRoute = AdminAlunosIdHistoricoRouteImport.update({
   id: '/alunos_/$id_/historico',
@@ -351,11 +351,11 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/professora': {
-      id: '/professora'
-      path: '/professora'
-      fullPath: '/professora'
-      preLoaderRoute: typeof ProfessoraRouteImport
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/admin': {
@@ -365,11 +365,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
+    '/professora': {
+      id: '/professora'
+      path: '/professora'
+      fullPath: '/professora'
+      preLoaderRoute: typeof ProfessoraRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/admin/': {
@@ -379,46 +379,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminIndexRouteImport
       parentRoute: typeof AdminRoute
     }
-    '/professora_/alertas': {
-      id: '/professora_/alertas'
-      path: '/professora/alertas'
-      fullPath: '/professora/alertas'
-      preLoaderRoute: typeof ProfessoraAlertasRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/admin/usuarios': {
-      id: '/admin/usuarios'
-      path: '/usuarios'
-      fullPath: '/admin/usuarios'
-      preLoaderRoute: typeof AdminUsuariosRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/relatorios': {
-      id: '/admin/relatorios'
-      path: '/relatorios'
-      fullPath: '/admin/relatorios'
-      preLoaderRoute: typeof AdminRelatoriosRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/professoras': {
-      id: '/admin/professoras'
-      path: '/professoras'
-      fullPath: '/admin/professoras'
-      preLoaderRoute: typeof AdminProfessorasRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/comercial': {
-      id: '/admin/comercial'
-      path: '/comercial'
-      fullPath: '/admin/comercial'
-      preLoaderRoute: typeof AdminComercialRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/calendario': {
-      id: '/admin/calendario'
-      path: '/calendario'
-      fullPath: '/admin/calendario'
-      preLoaderRoute: typeof AdminCalendarioRouteImport
+    '/admin/alertas': {
+      id: '/admin/alertas'
+      path: '/alertas'
+      fullPath: '/admin/alertas'
+      preLoaderRoute: typeof AdminAlertasRouteImport
       parentRoute: typeof AdminRoute
     }
     '/admin/alunos': {
@@ -428,88 +393,53 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminAlunosRouteImport
       parentRoute: typeof AdminRoute
     }
-    '/admin/alertas': {
-      id: '/admin/alertas'
-      path: '/alertas'
-      fullPath: '/admin/alertas'
-      preLoaderRoute: typeof AdminAlertasRouteImport
+    '/admin/calendario': {
+      id: '/admin/calendario'
+      path: '/calendario'
+      fullPath: '/admin/calendario'
+      preLoaderRoute: typeof AdminCalendarioRouteImport
       parentRoute: typeof AdminRoute
     }
-    '/professora_/aluno/$id': {
-      id: '/professora_/aluno/$id'
-      path: '/professora/aluno/$id'
-      fullPath: '/professora/aluno/$id'
-      preLoaderRoute: typeof ProfessoraAlunoIdRouteImport
+    '/admin/comercial': {
+      id: '/admin/comercial'
+      path: '/comercial'
+      fullPath: '/admin/comercial'
+      preLoaderRoute: typeof AdminComercialRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/professoras': {
+      id: '/admin/professoras'
+      path: '/professoras'
+      fullPath: '/admin/professoras'
+      preLoaderRoute: typeof AdminProfessorasRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/relatorios': {
+      id: '/admin/relatorios'
+      path: '/relatorios'
+      fullPath: '/admin/relatorios'
+      preLoaderRoute: typeof AdminRelatoriosRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/usuarios': {
+      id: '/admin/usuarios'
+      path: '/usuarios'
+      fullPath: '/admin/usuarios'
+      preLoaderRoute: typeof AdminUsuariosRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/professora_/alertas': {
+      id: '/professora_/alertas'
+      path: '/professora/alertas'
+      fullPath: '/professora/alertas'
+      preLoaderRoute: typeof ProfessoraAlertasRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/admin/relatorios_/niveis': {
-      id: '/admin/relatorios_/niveis'
-      path: '/relatorios/niveis'
-      fullPath: '/admin/relatorios/niveis'
-      preLoaderRoute: typeof AdminRelatoriosNiveisRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/relatorios_/matriculas': {
-      id: '/admin/relatorios_/matriculas'
-      path: '/relatorios/matriculas'
-      fullPath: '/admin/relatorios/matriculas'
-      preLoaderRoute: typeof AdminRelatoriosMatriculasRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/relatorios_/faltas': {
-      id: '/admin/relatorios_/faltas'
-      path: '/relatorios/faltas'
-      fullPath: '/admin/relatorios/faltas'
-      preLoaderRoute: typeof AdminRelatoriosFaltasRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/relatorios_/declaracao': {
-      id: '/admin/relatorios_/declaracao'
-      path: '/relatorios/declaracao'
-      fullPath: '/admin/relatorios/declaracao'
-      preLoaderRoute: typeof AdminRelatoriosDeclaracaoRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/relatorios_/carga-professoras': {
-      id: '/admin/relatorios_/carga-professoras'
-      path: '/relatorios/carga-professoras'
-      fullPath: '/admin/relatorios/carga-professoras'
-      preLoaderRoute: typeof AdminRelatoriosCargaProfessorasRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/relatorios_/avulsos': {
-      id: '/admin/relatorios_/avulsos'
-      path: '/relatorios/avulsos'
-      fullPath: '/admin/relatorios/avulsos'
-      preLoaderRoute: typeof AdminRelatoriosAvulsosRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/relatorios_/aniversariantes': {
-      id: '/admin/relatorios_/aniversariantes'
-      path: '/relatorios/aniversariantes'
-      fullPath: '/admin/relatorios/aniversariantes'
-      preLoaderRoute: typeof AdminRelatoriosAniversariantesRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/relatorios_/aluno': {
-      id: '/admin/relatorios_/aluno'
-      path: '/relatorios/aluno'
-      fullPath: '/admin/relatorios/aluno'
-      preLoaderRoute: typeof AdminRelatoriosAlunoRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/calendario_/imprimir': {
-      id: '/admin/calendario_/imprimir'
-      path: '/calendario/imprimir'
-      fullPath: '/admin/calendario/imprimir'
-      preLoaderRoute: typeof AdminCalendarioImprimirRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/alunos_/inativos': {
-      id: '/admin/alunos_/inativos'
-      path: '/alunos/inativos'
-      fullPath: '/admin/alunos/inativos'
-      preLoaderRoute: typeof AdminAlunosInativosRouteImport
+    '/admin/alertas_/$slug': {
+      id: '/admin/alertas_/$slug'
+      path: '/alertas/$slug'
+      fullPath: '/admin/alertas/$slug'
+      preLoaderRoute: typeof AdminAlertasSlugRouteImport
       parentRoute: typeof AdminRoute
     }
     '/admin/alunos_/$id': {
@@ -519,12 +449,82 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminAlunosIdRouteImport
       parentRoute: typeof AdminRoute
     }
-    '/admin/alertas_/$slug': {
-      id: '/admin/alertas_/$slug'
-      path: '/alertas/$slug'
-      fullPath: '/admin/alertas/$slug'
-      preLoaderRoute: typeof AdminAlertasSlugRouteImport
+    '/admin/alunos_/inativos': {
+      id: '/admin/alunos_/inativos'
+      path: '/alunos/inativos'
+      fullPath: '/admin/alunos/inativos'
+      preLoaderRoute: typeof AdminAlunosInativosRouteImport
       parentRoute: typeof AdminRoute
+    }
+    '/admin/calendario_/imprimir': {
+      id: '/admin/calendario_/imprimir'
+      path: '/calendario/imprimir'
+      fullPath: '/admin/calendario/imprimir'
+      preLoaderRoute: typeof AdminCalendarioImprimirRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/relatorios_/aluno': {
+      id: '/admin/relatorios_/aluno'
+      path: '/relatorios/aluno'
+      fullPath: '/admin/relatorios/aluno'
+      preLoaderRoute: typeof AdminRelatoriosAlunoRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/relatorios_/aniversariantes': {
+      id: '/admin/relatorios_/aniversariantes'
+      path: '/relatorios/aniversariantes'
+      fullPath: '/admin/relatorios/aniversariantes'
+      preLoaderRoute: typeof AdminRelatoriosAniversariantesRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/relatorios_/avulsos': {
+      id: '/admin/relatorios_/avulsos'
+      path: '/relatorios/avulsos'
+      fullPath: '/admin/relatorios/avulsos'
+      preLoaderRoute: typeof AdminRelatoriosAvulsosRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/relatorios_/carga-professoras': {
+      id: '/admin/relatorios_/carga-professoras'
+      path: '/relatorios/carga-professoras'
+      fullPath: '/admin/relatorios/carga-professoras'
+      preLoaderRoute: typeof AdminRelatoriosCargaProfessorasRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/relatorios_/declaracao': {
+      id: '/admin/relatorios_/declaracao'
+      path: '/relatorios/declaracao'
+      fullPath: '/admin/relatorios/declaracao'
+      preLoaderRoute: typeof AdminRelatoriosDeclaracaoRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/relatorios_/faltas': {
+      id: '/admin/relatorios_/faltas'
+      path: '/relatorios/faltas'
+      fullPath: '/admin/relatorios/faltas'
+      preLoaderRoute: typeof AdminRelatoriosFaltasRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/relatorios_/matriculas': {
+      id: '/admin/relatorios_/matriculas'
+      path: '/relatorios/matriculas'
+      fullPath: '/admin/relatorios/matriculas'
+      preLoaderRoute: typeof AdminRelatoriosMatriculasRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/relatorios_/niveis': {
+      id: '/admin/relatorios_/niveis'
+      path: '/relatorios/niveis'
+      fullPath: '/admin/relatorios/niveis'
+      preLoaderRoute: typeof AdminRelatoriosNiveisRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/professora_/aluno/$id': {
+      id: '/professora_/aluno/$id'
+      path: '/professora/aluno/$id'
+      fullPath: '/professora/aluno/$id'
+      preLoaderRoute: typeof ProfessoraAlunoIdRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/admin/alunos_/$id_/historico': {
       id: '/admin/alunos_/$id_/historico'
