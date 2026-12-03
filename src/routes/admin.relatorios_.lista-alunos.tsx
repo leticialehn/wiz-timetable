@@ -3,6 +3,7 @@ import { useServerFn } from "@tanstack/react-start";
 import { useQuery } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
 import { getGradeSemana } from "@/lib/grade.functions";
+import { getUltimasLicoesPorAluno } from "@/lib/cadastros.functions";
 import { segundaDaSemana, toISODate } from "@/lib/date-utils";
 import { NIVEIS, ROTULO_GRUPO, grupoDoNivel, type GrupoCalendario } from "@/lib/types";
 
@@ -17,6 +18,12 @@ function ListaAlunosPage() {
   const { data } = useQuery({
     queryKey: ["grade-semana", "relatorio-lista-alunos"],
     queryFn: () => getFn({ data: { dataSegunda: toISODate(segundaDaSemana()) } }),
+  });
+
+  const getUltimasLicoesFn = useServerFn(getUltimasLicoesPorAluno);
+  const { data: ultimasLicoes } = useQuery({
+    queryKey: ["ultimas-licoes-por-aluno"],
+    queryFn: () => getUltimasLicoesFn(),
   });
 
   const alunos = useMemo(() => (data?.alunos ?? []).filter((a) => a.ativo), [data]);
@@ -70,7 +77,7 @@ function ListaAlunosPage() {
         </Link>
         <h1 className="text-2xl font-semibold mb-1">Lista de alunos pra imprimir</h1>
         <p className="text-sm text-muted-foreground mb-4">
-          Clique nos níveis que quer na lista — só nome e livro de cada aluno ativo.
+          Clique nos níveis que quer na lista — nome, livro e última lição de cada aluno ativo.
         </p>
 
         {!data ? (
@@ -144,14 +151,16 @@ function ListaAlunosPage() {
             <thead>
               <tr className="border-b border-foreground text-left">
                 <th className="py-1.5 pr-4 font-semibold">Nome</th>
-                <th className="py-1.5 font-semibold w-32">Livro</th>
+                <th className="py-1.5 pr-4 font-semibold w-28">Livro</th>
+                <th className="py-1.5 font-semibold w-36">Última lição</th>
               </tr>
             </thead>
             <tbody>
               {lista.map((a) => (
                 <tr key={a.id} className="border-b border-border break-inside-avoid">
                   <td className="py-1 pr-4">{a.nome}</td>
-                  <td className="py-1">{a.nivel}</td>
+                  <td className="py-1 pr-4">{a.nivel}</td>
+                  <td className="py-1">{ultimasLicoes?.[a.id] ?? "—"}</td>
                 </tr>
               ))}
             </tbody>
