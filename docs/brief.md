@@ -17,7 +17,7 @@ It replaces a spreadsheet-based process for:
 2. **Running class in the room (professora view)** — read-only grid + launching
    **presença**, **notas** (Fala / Audição / Leitura / Escrita, graded O/MB/B/R) and
    **lições** per aluno.
-3. **Tracking students** — cadastro, níveis (33 pre-defined levels across English
+3. **Tracking students** — cadastro, níveis (35 pre-defined levels across English
    tracks K/NG/PreT/T/W and other languages E/A/I/F/J/C plus CONV), contracts,
    credits, active/inactive status with reason.
 4. **Alerts** — derived, actionable: consecutive faltas, rematrícula due (reached R8

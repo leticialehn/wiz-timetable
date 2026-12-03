@@ -54,7 +54,7 @@ Traceability tags `FR-*` are assigned here for future stories to reference.
 
 ### Students
 
-- **FR-15** Cadastro: nome, nível (from 33-value `NIVEIS`), data_nascimento,
+- **FR-15** Cadastro: nome, nível (from 35-value `NIVEIS`), data_nascimento,
   data_inicio_nivel, contrato_inicio/fim, creditos, situação.
 - **FR-16** Active vs inactive with reason (`matriculado` / `nao_rematriculado` /
   `cancelado`); inativos list.

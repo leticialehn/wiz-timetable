@@ -23,15 +23,15 @@
 
 ## Framework layer
 
-| Package                             | Version (range) | Role                                                                                                                                                                     |
-| ----------------------------------- | --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `@tanstack/react-start`             | ~1.168          | Full-stack framework: SSR, server functions (`createServerFn`), middleware, sessions                                                                                     |
-| `@tanstack/react-router`            | ~1.170          | File-based routing (`src/routes/`), type-safe links, `beforeLoad` guards                                                                                                 |
-| `@tanstack/router-plugin`           | ~1.168          | Generates `src/routeTree.gen.ts` (committed, never hand-edited)                                                                                                          |
-| `@tanstack/react-query`             | ~5.101          | All client data fetching / caching; one `QueryClient` in router context                                                                                                  |
-| `react` / `react-dom`               | 19.2            | React 19 (Actions, `use`, no `forwardRef` needed)                                                                                                                        |
-| `vite`                              | 8               | Bundler, via `@lovable.dev/vite-tanstack-config` wrapper                                                                                                                 |
-| `@lovable.dev/vite-tanstack-config` | ~2.7            | **Opinionated preset** — bundles devtools, tanstackStart, viteReact, tailwind, tsConfigPaths, nitro, `@` alias, env injection. Do **not** re-add these plugins manually. |
+| Package                             | Version (range)      | Role                                                                                                                                                                                                                                |
+| ----------------------------------- | -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `@tanstack/react-start`             | ~1.168 (>= 1.168.61) | Full-stack framework: SSR, server functions (`createServerFn`), middleware, sessions. **Do not jump to 1.170.x**: it drops `inputValidator`/`useSession` (used across the app). Vercel blocks `start-server-core` < 1.169.39 (XSS). |
+| `@tanstack/react-router`            | ~1.170               | File-based routing (`src/routes/`), type-safe links, `beforeLoad` guards                                                                                                                                                            |
+| `@tanstack/router-plugin`           | ~1.168               | Generates `src/routeTree.gen.ts` (committed, never hand-edited)                                                                                                                                                                     |
+| `@tanstack/react-query`             | ~5.101               | All client data fetching / caching; one `QueryClient` in router context                                                                                                                                                             |
+| `react` / `react-dom`               | 19.2                 | React 19 (Actions, `use`, no `forwardRef` needed)                                                                                                                                                                                   |
+| `vite`                              | 8                    | Bundler, via `@lovable.dev/vite-tanstack-config` wrapper                                                                                                                                                                            |
+| `@lovable.dev/vite-tanstack-config` | ~2.7                 | **Opinionated preset** — bundles devtools, tanstackStart, viteReact, tailwind, tsConfigPaths, nitro, `@` alias, env injection. Do **not** re-add these plugins manually.                                                            |
 
 ## Data layer
 

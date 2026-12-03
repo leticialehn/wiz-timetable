@@ -57,16 +57,16 @@ server-side — which is why RLS is effectively unused for app traffic (see §6)
 
 File-based routes under `src/routes/` (naming rules in `docs/framework/source-tree.md`).
 
-| Area               | Routes                                                                                        | Purpose                                                                                    |
-| ------------------ | --------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
-| Entry              | `/` → redirect `/professora`                                                                  | no landing page                                                                            |
-| Professora         | `professora.tsx`, `professora_.alertas.tsx`, `professora_.aluno.$id.tsx`                      | room view: presença/notas/lições, own alerts, aluno detail                                 |
-| Admin shell        | `admin.tsx` (+ `admin.index.tsx`)                                                             | nav + `<Outlet/>`, **no auth guard**                                                       |
-| Admin — alunos     | `admin.alunos`, `admin.alunos_.inativos`, `admin.alunos_.$id`, `admin.alunos_.$id_.historico` | cadastro, histórico do aluno                                                               |
-| Admin — grade      | `admin.calendario`, `admin.calendario_.imprimir`                                              | weekly grid editor + print                                                                 |
-| Admin — pessoas    | `admin.professoras`, `admin.usuarios`                                                         | professora CRUD; user mgmt (unreachable via nav)                                           |
-| Admin — alertas    | `admin.alertas`                                                                               | alert triage (pendente/resolvido)                                                          |
-| Admin — relatórios | `admin.relatorios` + 8 `admin.relatorios_.*`                                                  | faltas, matrículas, níveis, carga-professoras, aniversariantes, declaração, avulsos, aluno |
+| Area               | Routes                                                                                        | Purpose                                                                                                             |
+| ------------------ | --------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| Entry              | `/` → redirect `/professora`                                                                  | no landing page                                                                                                     |
+| Professora         | `professora.tsx`, `professora_.alertas.tsx`, `professora_.aluno.$id.tsx`                      | room view: presença/notas/lições, own alerts, aluno detail                                                          |
+| Admin shell        | `admin.tsx` (+ `admin.index.tsx`)                                                             | nav + `<Outlet/>`, **no auth guard**                                                                                |
+| Admin — alunos     | `admin.alunos`, `admin.alunos_.inativos`, `admin.alunos_.$id`, `admin.alunos_.$id_.historico` | cadastro, histórico do aluno                                                                                        |
+| Admin — grade      | `admin.calendario`, `admin.calendario_.imprimir`                                              | weekly grid editor + print                                                                                          |
+| Admin — pessoas    | `admin.professoras`, `admin.usuarios`                                                         | professora CRUD; user mgmt (unreachable via nav)                                                                    |
+| Admin — alertas    | `admin.alertas`                                                                               | alert triage (pendente/resolvido)                                                                                   |
+| Admin — relatórios | `admin.relatorios` + 9 `admin.relatorios_.*`                                                  | faltas, matrículas, níveis, carga-professoras, aniversariantes, declaração, avulsos, aluno, lista-alunos (imprimir) |
 
 ## 5. Domain model (code)
 
@@ -80,7 +80,7 @@ concepts:
   conversação 6.
 - **Online classes**: each 1h period = 3 slots of 20min (`slotsOnlinePorPeriodo`);
   each aluno does 2 lesson-parts (`parte` 1 & 2); `horario_especifico` disambiguates.
-- **Níveis** (`NIVEIS`, 33 values): first letter → language track / group
+- **Níveis** (`NIVEIS`, 35 values — LK2/LK4 "Little Kids" come before K2): first letter → language track / group
   (kids/teens/adultos) for calendar scoping.
 - **Alerts** (`alertas.functions.ts`, all derived — not stored except resolution
   state in `alertas_status`):
