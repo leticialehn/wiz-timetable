@@ -3,7 +3,7 @@ import { useServerFn } from "@tanstack/react-start";
 import { useQuery } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
 import { getGradeSemana } from "@/lib/grade.functions";
-import { getUltimasLicoesPorAluno } from "@/lib/cadastros.functions";
+import { getUltimasLicoesNumeradasPorAluno } from "@/lib/cadastros.functions";
 import { segundaDaSemana, toISODate } from "@/lib/date-utils";
 import { NIVEIS, ROTULO_GRUPO, grupoDoNivel, type GrupoCalendario } from "@/lib/types";
 
@@ -20,9 +20,9 @@ function ListaAlunosPage() {
     queryFn: () => getFn({ data: { dataSegunda: toISODate(segundaDaSemana()) } }),
   });
 
-  const getUltimasLicoesFn = useServerFn(getUltimasLicoesPorAluno);
+  const getUltimasLicoesFn = useServerFn(getUltimasLicoesNumeradasPorAluno);
   const { data: ultimasLicoes } = useQuery({
-    queryKey: ["ultimas-licoes-por-aluno"],
+    queryKey: ["ultimas-licoes-numeradas-por-aluno"],
     queryFn: () => getUltimasLicoesFn(),
   });
 

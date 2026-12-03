@@ -135,29 +135,40 @@ export const atualizarAluno = createServerFn({ method: "POST" })
 // Última lição registrada de cada aluno (de qualquer nível/data), pra exibir
 // na lista de alunos. Pagina pra não cair no limite de 1000 linhas do
 // Supabase conforme aulas_licoes for crescendo.
+async function ultimaLicaoPorAluno(
+  aceita: (licao: string) => boolean,
+): Promise<Record<string, string>> {
+  const sb = await admin();
+  const { buscarTodasAsLinhas } = await import("./supabase-paginacao.server");
+  const linhas = await buscarTodasAsLinhas<{ aluno_id: string; licao: string }>(
+    async (inicio, fim) => {
+      const { data, error } = await sb
+        .from("aulas_licoes")
+        .select("aluno_id,licao,data,periodo,parte")
+        .order("data", { ascending: false })
+        .order("periodo", { ascending: false })
+        .order("horario_especifico", { ascending: false })
+        .order("parte", { ascending: false })
+        .range(inicio, fim);
+      return { data: data as { aluno_id: string; licao: string }[] | null, error };
+    },
+  );
+  const resultado: Record<string, string> = {};
+  for (const l of linhas) {
+    if (!(l.aluno_id in resultado) && aceita(l.licao)) resultado[l.aluno_id] = l.licao;
+  }
+  return resultado;
+}
+
 export const getUltimasLicoesPorAluno = createServerFn({ method: "GET" }).handler(
-  async (): Promise<Record<string, string>> => {
-    const sb = await admin();
-    const { buscarTodasAsLinhas } = await import("./supabase-paginacao.server");
-    const linhas = await buscarTodasAsLinhas<{ aluno_id: string; licao: string }>(
-      async (inicio, fim) => {
-        const { data, error } = await sb
-          .from("aulas_licoes")
-          .select("aluno_id,licao,data,periodo,parte")
-          .order("data", { ascending: false })
-          .order("periodo", { ascending: false })
-          .order("horario_especifico", { ascending: false })
-          .order("parte", { ascending: false })
-          .range(inicio, fim);
-        return { data: data as { aluno_id: string; licao: string }[] | null, error };
-      },
-    );
-    const resultado: Record<string, string> = {};
-    for (const l of linhas) {
-      if (!(l.aluno_id in resultado)) resultado[l.aluno_id] = l.licao;
-    }
-    return resultado;
-  },
+  async (): Promise<Record<string, string>> => ultimaLicaoPorAluno(() => true),
+);
+
+// Igual à de cima, mas só considera lições numeradas (L223, R7…) — ignora
+// Extra, HW e qualquer outro valor livre. Usada na lista de alunos pra imprimir.
+export const getUltimasLicoesNumeradasPorAluno = createServerFn({ method: "GET" }).handler(
+  async (): Promise<Record<string, string>> =>
+    ultimaLicaoPorAluno((licao) => /^[LR]\d+$/i.test(licao.trim())),
 );
 
 // Story 5.2: soft-delete — antes fazia um DELETE de verdade, que apagava em
