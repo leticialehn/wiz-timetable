@@ -1,5 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { corTextoLegivel, grupoDoNivel, idiomaDoNivel, slotsFixosPorPeriodo } from "./types";
+import {
+  NIVEIS,
+  corTextoLegivel,
+  grupoDoNivel,
+  idiomaDoNivel,
+  slotsFixosPorPeriodo,
+} from "./types";
 
 describe("corTextoLegivel", () => {
   it("picks black text on a white background", () => {
@@ -61,5 +67,17 @@ describe("slotsFixosPorPeriodo", () => {
 
   it("returns an empty list for a tipo with no fixed sub-slots", () => {
     expect(slotsFixosPorPeriodo("regular", 1)).toEqual([]);
+  });
+});
+
+describe("Little Kids (LK2/LK4)", () => {
+  it("come before K2 in the nível list", () => {
+    expect(NIVEIS.slice(0, 3)).toEqual(["LK2", "LK4", "K2"]);
+  });
+
+  it("are Kids, with no language prefix", () => {
+    expect(grupoDoNivel("LK2")).toBe("kids");
+    expect(grupoDoNivel("LK4")).toBe("kids");
+    expect(idiomaDoNivel("LK2")).toBeNull();
   });
 });

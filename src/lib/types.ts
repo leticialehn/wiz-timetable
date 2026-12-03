@@ -62,6 +62,8 @@ export type Aluno = {
 
 // Níveis de aluno pré-cadastrados — não é permitido usar outro valor além destes.
 export const NIVEIS = [
+  "LK2",
+  "LK4",
   "K2",
   "K4",
   "NG",
@@ -142,6 +144,8 @@ export type CalendarioExcecao = {
 };
 
 const GRUPO_POR_NIVEL: Record<string, GrupoCalendario> = {
+  LK2: "kids",
+  LK4: "kids",
   K2: "kids",
   K4: "kids",
   NG: "kids",

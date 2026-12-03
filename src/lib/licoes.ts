@@ -4,6 +4,9 @@ import type { Nivel } from "./types";
 // Independentes (K2, K4, NG, PreT) sempre começam do zero.
 // Trilhas contínuas (T, W, E, A, I) somam 60 lições a cada nível seguinte.
 export const BLOCO_INICIO: Partial<Record<Nivel, number>> = {
+  // Little Kids (ainda em alfabetização): trilha contínua, LK4 segue o LK2.
+  LK2: 1,
+  LK4: 61,
   K2: 1,
   K4: 1,
   NG: 1,

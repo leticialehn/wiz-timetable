@@ -231,3 +231,29 @@ describe("mesesDeAtraso", () => {
     expect(mesesDeAtraso("T2", "2026-01-01", "2026-01-01", historico)).toBeNull();
   });
 });
+
+describe("Little Kids (LK2/LK4)", () => {
+  it("tracks lessons, and K2/K4 still do", () => {
+    expect(temTrackingDeLicao("LK2")).toBe(true);
+    expect(temTrackingDeLicao("LK4")).toBe(true);
+    expect(temTrackingDeLicao("K2")).toBe(true);
+  });
+
+  it("LK2 starts at L1 and LK4 continues from L61", () => {
+    expect(licaoSugerida("LK2", [{ licao: "L3", nivel_no_momento: "LK2", praticado: true }])).toBe(
+      "L4",
+    );
+    expect(licaoSugerida("LK4", [{ licao: "L61", nivel_no_momento: "LK4", praticado: true }])).toBe(
+      "L62",
+    );
+    expect(licaoSugerida("LK4", [{ licao: "L10", nivel_no_momento: "LK2", praticado: true }])).toBe(
+      "L61",
+    );
+  });
+
+  it("K2 restarts the count at L1 after LK4", () => {
+    expect(licaoSugerida("K2", [{ licao: "L120", nivel_no_momento: "LK4", praticado: true }])).toBe(
+      "L1",
+    );
+  });
+});
