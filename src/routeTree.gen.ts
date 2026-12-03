@@ -31,6 +31,7 @@ import { Route as AdminRelatoriosAvulsosRouteImport } from './routes/admin.relat
 import { Route as AdminRelatoriosCargaProfessorasRouteImport } from './routes/admin.relatorios_.carga-professoras'
 import { Route as AdminRelatoriosDeclaracaoRouteImport } from './routes/admin.relatorios_.declaracao'
 import { Route as AdminRelatoriosFaltasRouteImport } from './routes/admin.relatorios_.faltas'
+import { Route as AdminRelatoriosListaAlunosRouteImport } from './routes/admin.relatorios_.lista-alunos'
 import { Route as AdminRelatoriosMatriculasRouteImport } from './routes/admin.relatorios_.matriculas'
 import { Route as AdminRelatoriosNiveisRouteImport } from './routes/admin.relatorios_.niveis'
 import { Route as ProfessoraAlunoIdRouteImport } from './routes/professora_.aluno.$id'
@@ -149,6 +150,12 @@ const AdminRelatoriosFaltasRoute = AdminRelatoriosFaltasRouteImport.update({
   path: '/relatorios/faltas',
   getParentRoute: () => AdminRoute,
 } as any)
+const AdminRelatoriosListaAlunosRoute =
+  AdminRelatoriosListaAlunosRouteImport.update({
+    id: '/relatorios_/lista-alunos',
+    path: '/relatorios/lista-alunos',
+    getParentRoute: () => AdminRoute,
+  } as any)
 const AdminRelatoriosMatriculasRoute =
   AdminRelatoriosMatriculasRouteImport.update({
     id: '/relatorios_/matriculas',
@@ -194,6 +201,7 @@ export interface FileRoutesByFullPath {
   '/admin/relatorios/carga-professoras': typeof AdminRelatoriosCargaProfessorasRoute
   '/admin/relatorios/declaracao': typeof AdminRelatoriosDeclaracaoRoute
   '/admin/relatorios/faltas': typeof AdminRelatoriosFaltasRoute
+  '/admin/relatorios/lista-alunos': typeof AdminRelatoriosListaAlunosRoute
   '/admin/relatorios/matriculas': typeof AdminRelatoriosMatriculasRoute
   '/admin/relatorios/niveis': typeof AdminRelatoriosNiveisRoute
   '/professora/aluno/$id': typeof ProfessoraAlunoIdRoute
@@ -221,6 +229,7 @@ export interface FileRoutesByTo {
   '/admin/relatorios/carga-professoras': typeof AdminRelatoriosCargaProfessorasRoute
   '/admin/relatorios/declaracao': typeof AdminRelatoriosDeclaracaoRoute
   '/admin/relatorios/faltas': typeof AdminRelatoriosFaltasRoute
+  '/admin/relatorios/lista-alunos': typeof AdminRelatoriosListaAlunosRoute
   '/admin/relatorios/matriculas': typeof AdminRelatoriosMatriculasRoute
   '/admin/relatorios/niveis': typeof AdminRelatoriosNiveisRoute
   '/professora/aluno/$id': typeof ProfessoraAlunoIdRoute
@@ -250,6 +259,7 @@ export interface FileRoutesById {
   '/admin/relatorios_/carga-professoras': typeof AdminRelatoriosCargaProfessorasRoute
   '/admin/relatorios_/declaracao': typeof AdminRelatoriosDeclaracaoRoute
   '/admin/relatorios_/faltas': typeof AdminRelatoriosFaltasRoute
+  '/admin/relatorios_/lista-alunos': typeof AdminRelatoriosListaAlunosRoute
   '/admin/relatorios_/matriculas': typeof AdminRelatoriosMatriculasRoute
   '/admin/relatorios_/niveis': typeof AdminRelatoriosNiveisRoute
   '/professora_/aluno/$id': typeof ProfessoraAlunoIdRoute
@@ -280,6 +290,7 @@ export interface FileRouteTypes {
     | '/admin/relatorios/carga-professoras'
     | '/admin/relatorios/declaracao'
     | '/admin/relatorios/faltas'
+    | '/admin/relatorios/lista-alunos'
     | '/admin/relatorios/matriculas'
     | '/admin/relatorios/niveis'
     | '/professora/aluno/$id'
@@ -307,6 +318,7 @@ export interface FileRouteTypes {
     | '/admin/relatorios/carga-professoras'
     | '/admin/relatorios/declaracao'
     | '/admin/relatorios/faltas'
+    | '/admin/relatorios/lista-alunos'
     | '/admin/relatorios/matriculas'
     | '/admin/relatorios/niveis'
     | '/professora/aluno/$id'
@@ -335,6 +347,7 @@ export interface FileRouteTypes {
     | '/admin/relatorios_/carga-professoras'
     | '/admin/relatorios_/declaracao'
     | '/admin/relatorios_/faltas'
+    | '/admin/relatorios_/lista-alunos'
     | '/admin/relatorios_/matriculas'
     | '/admin/relatorios_/niveis'
     | '/professora_/aluno/$id'
@@ -505,6 +518,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminRelatoriosFaltasRouteImport
       parentRoute: typeof AdminRoute
     }
+    '/admin/relatorios_/lista-alunos': {
+      id: '/admin/relatorios_/lista-alunos'
+      path: '/relatorios/lista-alunos'
+      fullPath: '/admin/relatorios/lista-alunos'
+      preLoaderRoute: typeof AdminRelatoriosListaAlunosRouteImport
+      parentRoute: typeof AdminRoute
+    }
     '/admin/relatorios_/matriculas': {
       id: '/admin/relatorios_/matriculas'
       path: '/relatorios/matriculas'
@@ -555,6 +575,7 @@ interface AdminRouteChildren {
   AdminRelatoriosCargaProfessorasRoute: typeof AdminRelatoriosCargaProfessorasRoute
   AdminRelatoriosDeclaracaoRoute: typeof AdminRelatoriosDeclaracaoRoute
   AdminRelatoriosFaltasRoute: typeof AdminRelatoriosFaltasRoute
+  AdminRelatoriosListaAlunosRoute: typeof AdminRelatoriosListaAlunosRoute
   AdminRelatoriosMatriculasRoute: typeof AdminRelatoriosMatriculasRoute
   AdminRelatoriosNiveisRoute: typeof AdminRelatoriosNiveisRoute
   AdminAlunosIdHistoricoRoute: typeof AdminAlunosIdHistoricoRoute
@@ -579,6 +600,7 @@ const AdminRouteChildren: AdminRouteChildren = {
   AdminRelatoriosCargaProfessorasRoute: AdminRelatoriosCargaProfessorasRoute,
   AdminRelatoriosDeclaracaoRoute: AdminRelatoriosDeclaracaoRoute,
   AdminRelatoriosFaltasRoute: AdminRelatoriosFaltasRoute,
+  AdminRelatoriosListaAlunosRoute: AdminRelatoriosListaAlunosRoute,
   AdminRelatoriosMatriculasRoute: AdminRelatoriosMatriculasRoute,
   AdminRelatoriosNiveisRoute: AdminRelatoriosNiveisRoute,
   AdminAlunosIdHistoricoRoute: AdminAlunosIdHistoricoRoute,
